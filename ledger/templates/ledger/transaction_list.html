@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ account.name }} - Vantage Ledger{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'ledger:dashboard' %}">Dashboard</a> / {{ account.name }}</div>
+<div class="section-header">
+    <h1>{{ account.name }}</h1>
+    <a class="btn" href="{% url 'ledger:transaction-create' account.id %}">+ New transaction</a>
+</div>
+<div class="stat-grid" style="margin-bottom:1.5rem;">
+    <div class="stat-card">
+        <div class="label">Current balance</div>
+        <div class="value">{{ account.currency }} {{ account.balance }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Account type</div>
+        <div class="value">{{ account.get_account_type_display }}</div>
+    </div>
+</div>
+<table class="card-table">
+    <tr><th>Date</th><th>Kind</th><th>Amount</th><th>Category</th><th>Description</th></tr>
+    {% for tx in transactions %}
+    <tr>
+        <td>{{ tx.created_at|date:"M j, Y g:i A" }}</td>
+        <td><span class="badge {{ tx.kind|lower }}">{{ tx.get_kind_display }}</span></td>
+        <td>{{ tx.amount }}</td>
+        <td>{{ tx.category|default:"-" }}</td>
+        <td>{{ tx.description }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="empty-state">No transactions yet.</td></tr>
+    {% endfor %}
+</table>
+
+{% if is_paginated %}
+<p class="subtle">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}
+    &nbsp;Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}&nbsp;
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
+</p>
+{% endif %}
+{% endblock %}

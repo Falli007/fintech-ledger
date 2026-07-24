@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}New invoice - Vantage Ledger{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'ledger:dashboard' %}">Dashboard</a> / <a href="{% url 'ledger:invoice-list' %}">Invoices</a> / New</div>
+<div class="card" style="max-width:480px;">
+    <h1>New invoice</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit">Create invoice</button>
+            <a class="btn secondary" href="{% url 'ledger:invoice-list' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
